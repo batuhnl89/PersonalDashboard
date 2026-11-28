@@ -1,0 +1,532 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:helpers="clr-namespace:PersonalDashboard.Helpers">
+
+    <Style x:Key="CardBorder" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="InsetPanel" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource Brush.SurfaceInset}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.BorderSubtle}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="StatTile" TargetType="{x:Type Border}" BasedOn="{StaticResource InsetPanel}">
+        <Setter Property="Padding" Value="11,8" />
+    </Style>
+
+    <Style x:Key="SectionDivider" TargetType="{x:Type Border}">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="{StaticResource Brush.BorderSubtle}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="VerticalDivider" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Background" Value="{StaticResource Brush.BorderSubtle}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="CardHeader" TargetType="{x:Type Grid}">
+        <Setter Property="Height" Value="42" />
+    </Style>
+
+    <Style x:Key="CardHeaderSmall" TargetType="{x:Type Grid}">
+        <Setter Property="Height" Value="34" />
+    </Style>
+
+    <Style x:Key="CardBody" TargetType="{x:Type Grid}">
+        <Setter Property="Margin" Value="14,10,14,12" />
+    </Style>
+
+<Style x:Key="StatusCircleButton" TargetType="{x:Type Button}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+                <ContentPresenter />
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+
+    <Style x:Key="StatusCircle" TargetType="{x:Type Ellipse}">
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Height" Value="12" />
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Stroke" Value="{StaticResource Brush.Border}" />
+        <Setter Property="StrokeThickness" Value="1.2" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="StatusCircleDone" TargetType="{x:Type Ellipse}" BasedOn="{StaticResource StatusCircle}">
+        <Setter Property="Fill" Value="{StaticResource Brush.Slate}" />
+        <Setter Property="Stroke" Value="{StaticResource Brush.Slate}" />
+    </Style>
+
+    <Style x:Key="MicroProgressBar" TargetType="{x:Type ProgressBar}">
+        <Setter Property="Height" Value="4" />
+        <Setter Property="Background" Value="{StaticResource Brush.Border}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Slate}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ProgressBar}">
+                    <Grid>
+                        <Border x:Name="PART_Track"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="2" />
+                        <Border x:Name="PART_Indicator"
+                                HorizontalAlignment="Left"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="2" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ActiveProgressBar" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource MicroProgressBar}">
+        <Setter Property="Foreground" Value="{StaticResource Brush.Orange}" />
+    </Style>
+
+    <Style x:Key="DayRailProgressBar" TargetType="{x:Type ProgressBar}">
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Background" Value="{StaticResource Brush.Border}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Slate}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ProgressBar}">
+                    <Grid Height="8" Background="Transparent">
+                        <Border x:Name="PART_Track"
+                                Height="2"
+                                VerticalAlignment="Center"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="1" />
+                        <Grid x:Name="PART_Indicator"
+                              Height="8"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Center">
+                            <Border Height="2"
+                                    VerticalAlignment="Center"
+                                    Background="{TemplateBinding Foreground}"
+                                    CornerRadius="1" />
+                            <Ellipse Width="6"
+                                     Height="6"
+                                     HorizontalAlignment="Right"
+                                     VerticalAlignment="Center"
+                                     Fill="{StaticResource Brush.Orange}" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="HabitTickDone" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="7" />
+        <Setter Property="Height" Value="7" />
+        <Setter Property="CornerRadius" Value="1.5" />
+        <Setter Property="Background" Value="{StaticResource Brush.Slate}" />
+    </Style>
+
+    <Style x:Key="HabitTickPending" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="7" />
+        <Setter Property="Height" Value="7" />
+        <Setter Property="CornerRadius" Value="1.5" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="HabitTickToday" TargetType="{x:Type Border}" BasedOn="{StaticResource HabitTickPending}">
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Orange}" />
+    </Style>
+
+<Style x:Key="HabitSquareCheckBox" TargetType="{x:Type CheckBox}">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Margin" Value="3,0,0,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="{x:Type CheckBox}">
+                <Grid Width="18" Height="18" SnapsToDevicePixels="True" UseLayoutRounding="True">
+                    <Border x:Name="border"
+                            Width="18"
+                            Height="18"
+                            CornerRadius="3"
+                            BorderBrush="#484848"
+                            BorderThickness="1"
+                            Background="#322E2E"
+                            SnapsToDevicePixels="True"
+                            UseLayoutRounding="True" />
+                    <Path x:Name="check"
+                          Data="M0,3.5 L3,6.5 L9,0"
+                          Width="10"
+                          Height="8"
+                          Stretch="Uniform"
+                          Stroke="#FFFFFF"
+                          StrokeThickness="1.5"
+                          Visibility="Collapsed"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          SnapsToDevicePixels="True"
+                          UseLayoutRounding="True" />
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsToday}" Value="True">
+                        <Setter TargetName="border" Property="BorderBrush" Value="#A34563" />
+                        <Setter TargetName="border" Property="Background" Value="#38282E" />
+                    </DataTrigger>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter TargetName="border" Property="Background" Value="#323C36" />
+                        <Setter TargetName="border" Property="BorderBrush" Value="#7F9E8A" />
+                        <Setter TargetName="check" Property="Visibility" Value="Visible" />
+                    </Trigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="border" Property="BorderBrush" Value="#666666" />
+                    </Trigger>
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="IsChecked" Value="True" />
+                            <Condition Property="IsMouseOver" Value="True" />
+                        </MultiTrigger.Conditions>
+                        <Setter TargetName="border" Property="Background" Value="#39453E" />
+                        <Setter TargetName="border" Property="BorderBrush" Value="#8DAF9A" />
+                    </MultiTrigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+
+<Style x:Key="SidebarItemButton" TargetType="{x:Type Button}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+                <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}" BorderBrush="Transparent" BorderThickness="0" SnapsToDevicePixels="True" UseLayoutRounding="True">
+                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="border" Property="Background" Value="#363636" />
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="border" Property="Background" Value="#303030" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+        <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="True">
+            <Setter Property="Padding" Value="11,0,0,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </DataTrigger>
+    </Style.Triggers>
+</Style>
+
+<Style x:Key="DarkHorizontalScrollBar" TargetType="{x:Type ScrollBar}">
+    <Style.Triggers>
+        <Trigger Property="Orientation" Value="Vertical">
+            <Setter Property="Width" Value="6" />
+            <Setter Property="Height" Value="Auto" />
+        </Trigger>
+    </Style.Triggers>
+    <Setter Property="Height" Value="6" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Background" Value="#303030" />
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ScrollBar}">
+                <Grid>
+                    <Track x:Name="PART_Track" IsDirectionReversed="False">
+                        <Track.DecreaseRepeatButton>
+                            <RepeatButton Command="ScrollBar.LineLeftCommand" Opacity="0" />
+                        </Track.DecreaseRepeatButton>
+                        <Track.Thumb>
+                            <Thumb>
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Border Background="#606060" CornerRadius="3" />
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#777777" />
+                                            </Trigger>
+                                            <Trigger Property="IsDragging" Value="True">
+                                                <Setter Property="Background" Value="#909090" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Track.Thumb>
+                        <Track.IncreaseRepeatButton>
+                            <RepeatButton Command="ScrollBar.LineRightCommand" Opacity="0" />
+                        </Track.IncreaseRepeatButton>
+                    </Track>
+                </Grid>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+
+    <Style x:Key="WeekBar" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="5" />
+        <Setter Property="Background" Value="{StaticResource Brush.Slate}" />
+        <Setter Property="CornerRadius" Value="1" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="WeekBarToday" TargetType="{x:Type Border}" BasedOn="{StaticResource WeekBar}">
+        <Setter Property="Background" Value="{StaticResource Brush.Orange}" />
+    </Style>
+
+    <Style x:Key="DialogTitleBarButton" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="38" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#B0ACAC" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="btnBorder" Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="btnBorder" Property="Background" Value="#2C2A2A" />
+                            <Setter Property="Foreground" Value="#F0ECEC" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="btnBorder" Property="Background" Value="#363333" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DialogTitleBarCloseButton" TargetType="{x:Type Button}" BasedOn="{StaticResource DialogTitleBarButton}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="btnBorder" Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="btnBorder" Property="Background" Value="#A34563" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="btnBorder" Property="Background" Value="#87394D" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CustomDialogWindowStyle" TargetType="{x:Type Window}">
+        <Setter Property="Icon" Value="pack://application:,,,/Assets/app.ico" />
+        <Setter Property="Background" Value="#292929" />
+        <Setter Property="FontFamily" Value="{StaticResource Font.UI}" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="helpers:WindowChromeHelper.EnableDialogChrome" Value="True" />
+        <Setter Property="WindowChrome.WindowChrome">
+            <Setter.Value>
+                <WindowChrome CaptionHeight="32"
+                              ResizeBorderThickness="6"
+                              GlassFrameThickness="0"
+                              CornerRadius="0"
+                              UseAeroCaptionButtons="False" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Window}">
+                    <Border x:Name="WindowFrameBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="#3D3838"
+                            BorderThickness="1"
+                            SnapsToDevicePixels="True"
+                            UseLayoutRounding="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="32" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0"
+                                    Background="#1D1D1D"
+                                    BorderBrush="#2D2A2A"
+                                    BorderThickness="0,0,0,1"
+                                    SnapsToDevicePixels="True">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0"
+                                                Orientation="Horizontal"
+                                                VerticalAlignment="Center"
+                                                Margin="12,0,0,0"
+                                                IsHitTestVisible="False">
+                                        <Image Source="{TemplateBinding Icon}"
+                                               Width="15"
+                                               Height="15"
+                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                               VerticalAlignment="Center"
+                                               SnapsToDevicePixels="True" />
+                                        <TextBlock Text="{TemplateBinding Title}"
+                                                   Foreground="#D6D2D2"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"
+                                                   Margin="8,0,0,0" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1"
+                                                Orientation="Horizontal"
+                                                VerticalAlignment="Stretch">
+                                        <Button x:Name="MinimizeButton"
+                                                Style="{StaticResource DialogTitleBarButton}"
+                                                Command="{x:Static SystemCommands.MinimizeWindowCommand}"
+                                                ToolTip="Minimize">
+                                            <Path Data="M0,5 H10"
+                                                  Width="10"
+                                                  Height="10"
+                                                  Stretch="None"
+                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                  StrokeThickness="1.2"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  SnapsToDevicePixels="True" />
+                                        </Button>
+                                        <Button x:Name="MaximizeButton"
+                                                Style="{StaticResource DialogTitleBarButton}"
+                                                Command="{x:Static SystemCommands.MaximizeWindowCommand}"
+                                                ToolTip="Maximize">
+                                            <Path Data="M0.5,0.5 H9.5 V9.5 H0.5 Z"
+                                                  Width="10"
+                                                  Height="10"
+                                                  Stretch="None"
+                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                  StrokeThickness="1.2"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  SnapsToDevicePixels="True" />
+                                        </Button>
+                                        <Button x:Name="RestoreButton"
+                                                Style="{StaticResource DialogTitleBarButton}"
+                                                Command="{x:Static SystemCommands.RestoreWindowCommand}"
+                                                ToolTip="Restore"
+                                                Visibility="Collapsed">
+                                            <Path Data="M0.5,2.5 H7.5 V9.5 H0.5 Z M2.5,2.5 V0.5 H9.5 V7.5 H7.5"
+                                                  Width="10"
+                                                  Height="10"
+                                                  Stretch="None"
+                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                  StrokeThickness="1.2"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  SnapsToDevicePixels="True" />
+                                        </Button>
+                                        <Button x:Name="CloseButton"
+                                                Style="{StaticResource DialogTitleBarCloseButton}"
+                                                Command="{x:Static SystemCommands.CloseWindowCommand}"
+                                                ToolTip="Close">
+                                            <Path Data="M0.5,0.5 L9.5,9.5 M9.5,0.5 L0.5,9.5"
+                                                  Width="10"
+                                                  Height="10"
+                                                  Stretch="None"
+                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                  StrokeThickness="1.2"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  SnapsToDevicePixels="True" />
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <AdornerDecorator Grid.Row="1">
+                                <ContentPresenter />
+                            </AdornerDecorator>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="WindowState" Value="Maximized">
+                            <Setter TargetName="WindowFrameBorder" Property="Padding" Value="7" />
+                            <Setter TargetName="WindowFrameBorder" Property="BorderThickness" Value="0" />
+                            <Setter TargetName="MaximizeButton" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="RestoreButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="ResizeMode" Value="NoResize">
+                            <Setter TargetName="MinimizeButton" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="MaximizeButton" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="RestoreButton" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="ResizeMode" Value="NoResize">
+                <Setter Property="WindowChrome.WindowChrome">
+                    <Setter.Value>
+                        <WindowChrome CaptionHeight="32"
+                                      ResizeBorderThickness="0"
+                                      GlassFrameThickness="0"
+                                      CornerRadius="0"
+                                      UseAeroCaptionButtons="False" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>
