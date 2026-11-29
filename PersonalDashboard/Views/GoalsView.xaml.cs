@@ -253,15 +253,91 @@ namespace PersonalDashboard.Views
             placeholder.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        private void ShowAddChecklistItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button showBtn || showBtn.Parent is not Grid container || container.Children.Count < 2) return;
+            if (container.Children[1] is not StackPanel inputPanel) return;
+
+            showBtn.Visibility = Visibility.Collapsed;
+            inputPanel.Visibility = Visibility.Visible;
+
+            var textBox = FindVisualChild<TextBox>(inputPanel);
+            if (textBox != null)
+            {
+                textBox.Text = string.Empty;
+                textBox.Focus();
+                Keyboard.Focus(textBox);
+            }
+        }
+
+        private void CancelAddChecklistItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is DependencyObject dep)
+            {
+                CloseChecklistInputPanel(dep);
+            }
+        }
+
+        private void ChecklistItemInput_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (sender is not TextBox textBox || textBox.Tag is not MilestoneItem milestone) return;
+
+            if (e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                SubmitChecklistItem(textBox, milestone);
+            }
+            else if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                CloseChecklistInputPanel(textBox);
+            }
+        }
+
         private void AddChecklistItem_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button btn || btn.Tag is not MilestoneItem milestone) return;
-            var parent = btn.Parent as DependencyObject;
-            var textBox = parent != null ? FindVisualChild<TextBox>(parent) : null;
+            SubmitChecklistItem(btn, milestone);
+        }
+
+        private void SubmitChecklistItem(DependencyObject sourceInPanel, MilestoneItem milestone)
+        {
+            var inputPanel = FindAncestor<StackPanel>(sourceInPanel);
+            var textBox = inputPanel != null ? FindVisualChild<TextBox>(inputPanel) : null;
             string? text = textBox?.Text?.Trim();
             if (string.IsNullOrWhiteSpace(text)) return;
+
             VM?.AddChecklistItemCommand.Execute(new ChecklistItem { MilestoneId = milestone.Id, Text = text, CreatedAt = DateTime.Now });
-            if (textBox is TextBox textBoxTyped) textBoxTyped.Text = string.Empty;
+            CloseChecklistInputPanel(sourceInPanel);
+        }
+
+        private static void CloseChecklistInputPanel(DependencyObject sourceInPanel)
+        {
+            var inputPanel = sourceInPanel as StackPanel ?? FindAncestor<StackPanel>(sourceInPanel);
+            if (inputPanel?.Parent is not Grid container || container.Children.Count < 2) return;
+
+            var textBox = FindVisualChild<TextBox>(inputPanel);
+            if (textBox != null)
+            {
+                textBox.Text = string.Empty;
+            }
+
+            inputPanel.Visibility = Visibility.Collapsed;
+            if (container.Children[0] is UIElement showBtn)
+            {
+                showBtn.Visibility = Visibility.Visible;
+            }
+        }
+
+        private static T? FindAncestor<T>(DependencyObject current) where T : DependencyObject
+        {
+            var parent = VisualTreeHelper.GetParent(current);
+            while (parent != null)
+            {
+                if (parent is T typed) return typed;
+                parent = VisualTreeHelper.GetParent(parent);
+            }
+            return null;
         }
 
         private void DeleteChecklistItem_Click(object sender, RoutedEventArgs e)
@@ -305,6 +381,20 @@ namespace PersonalDashboard.Views
                 item.IsCompleted = cb.IsChecked ?? false;
                 VM?.ToggleChecklistItemCommand.Execute(item);
             }
+        }
+
+        private void SimpleMilestoneCheckBox_Changed(object sender, RoutedEventArgs e)
+        {
+            if (sender is not CheckBox cb || cb.DataContext is not MilestoneItem milestone) return;
+            if (milestone.Type != MilestoneType.Simple) return;
+
+            bool isChecked = cb.IsChecked ?? false;
+            if (milestone.IsCompleted == isChecked) return;
+
+            if (isChecked)
+                VM?.CompleteMilestoneCommand.Execute(milestone);
+            else
+                VM?.ReopenMilestoneCommand.Execute(milestone);
         }
 
         private static T? FindVisualChild<T>(DependencyObject parent) where T : DependencyObject

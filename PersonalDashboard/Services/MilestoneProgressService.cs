@@ -21,8 +21,8 @@ namespace PersonalDashboard.Services
             var milestone = db.Milestones.Find(milestoneId)
                 ?? throw new InvalidOperationException("Milestone not found.");
 
-            if (milestone.Type != MilestoneType.Checklist)
-                throw new InvalidOperationException("Checklist operations are only valid for Checklist milestones.");
+            if (milestone.Type != MilestoneType.Checklist && milestone.Type != MilestoneType.Simple)
+                throw new InvalidOperationException("Completion operations are only valid for Simple or Checklist milestones.");
 
             bool previousCompleted = milestone.IsCompleted;
             DateTime? previousCompletedAt = milestone.CompletedAt;
@@ -50,8 +50,8 @@ namespace PersonalDashboard.Services
             var milestone = db.Milestones.Find(milestoneId)
                 ?? throw new InvalidOperationException("Milestone not found.");
 
-            if (milestone.Type != MilestoneType.Checklist)
-                throw new InvalidOperationException("Checklist operations are only valid for Checklist milestones.");
+            if (milestone.Type != MilestoneType.Checklist && milestone.Type != MilestoneType.Simple)
+                throw new InvalidOperationException("Completion operations are only valid for Simple or Checklist milestones.");
 
             bool previousCompleted = milestone.IsCompleted;
             DateTime? previousCompletedAt = milestone.CompletedAt;

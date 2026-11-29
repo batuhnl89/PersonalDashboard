@@ -520,11 +520,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 			if (parameter is MilestoneItem { Type: MilestoneType.Numeric, TargetValue: >0 } milestoneItem && milestoneItem.CurrentValue < milestoneItem.TargetValue)
 			{
 				_milestoneProgressService.AddProgress(milestoneItem.Id, 1);
-				milestoneItem.CurrentValue++;
-				if (_dbContext.Entry(milestoneItem).State != EntityState.Detached)
-				{
-					_dbContext.Entry(milestoneItem).State = EntityState.Unchanged;
-				}
+				SyncMilestoneAfterServiceUpdate(milestoneItem, milestoneItem.CurrentValue + 1);
 			}
 		});
 		MilestoneMinusCommand = new RelayCommand((object? parameter) =>
@@ -533,11 +529,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 			{
 				int newValue = milestoneItem.CurrentValue - 1;
 				_milestoneProgressService.CorrectTotal(milestoneItem.Id, newValue);
-				milestoneItem.CurrentValue = newValue;
-				if (_dbContext.Entry(milestoneItem).State != EntityState.Detached)
-				{
-					_dbContext.Entry(milestoneItem).State = EntityState.Unchanged;
-				}
+				SyncMilestoneAfterServiceUpdate(milestoneItem, newValue);
 			}
 		});
 		MilestoneSetProgressCommand = new RelayCommand((object? parameter) =>
@@ -551,11 +543,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 					if (milestoneItem.CurrentValue != request.NewValue)
 					{
 						_milestoneProgressService.CorrectTotal(milestoneItem.Id, request.NewValue, request.Note);
-						milestoneItem.CurrentValue = request.NewValue;
-						if (_dbContext.Entry(milestoneItem).State != EntityState.Detached)
-						{
-							_dbContext.Entry(milestoneItem).State = EntityState.Unchanged;
-						}
+						SyncMilestoneAfterServiceUpdate(milestoneItem, request.NewValue);
 					}
 				}
 			}
@@ -744,7 +732,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 			if (parameter is MilestoneItem { Id: var id } milestoneItem)
 			{
 				_milestoneProgressService.CompleteChecklist(id);
-				_dbContext.Entry(milestoneItem).Reload();
+				SyncChecklistCompletionAfterServiceUpdate(milestoneItem, true);
 				UpdateTodayActivityScore();
 			}
 		});
@@ -753,7 +741,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 			if (parameter is MilestoneItem { Id: var id } milestoneItem)
 			{
 				_milestoneProgressService.ReopenChecklist(id);
-				_dbContext.Entry(milestoneItem).Reload();
+				SyncChecklistCompletionAfterServiceUpdate(milestoneItem, false);
 				UpdateTodayActivityScore();
 			}
 		});
@@ -766,11 +754,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 					?? _dbContext.Milestones.Find(milestoneProgressRequest.MilestoneId);
 				if (milestoneItem != null)
 				{
-					milestoneItem.CurrentValue += milestoneProgressRequest.Amount;
-					if (_dbContext.Entry(milestoneItem).State != EntityState.Detached)
-					{
-						_dbContext.Entry(milestoneItem).State = EntityState.Unchanged;
-					}
+					SyncMilestoneAfterServiceUpdate(milestoneItem, milestoneItem.CurrentValue + milestoneProgressRequest.Amount);
 				}
 			}
 		});
@@ -783,11 +767,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 					?? _dbContext.Milestones.Find(milestoneCorrectionRequest.MilestoneId);
 				if (milestoneItem != null)
 				{
-					milestoneItem.CurrentValue = milestoneCorrectionRequest.NewValue;
-					if (_dbContext.Entry(milestoneItem).State != EntityState.Detached)
-					{
-						_dbContext.Entry(milestoneItem).State = EntityState.Unchanged;
-					}
+					SyncMilestoneAfterServiceUpdate(milestoneItem, milestoneCorrectionRequest.NewValue);
 				}
 			}
 		});
@@ -1575,6 +1555,28 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 			Top3Goals.Add(item);
 		}
 		UpdateTodayActivityScore();
+	}
+
+	private void SyncMilestoneAfterServiceUpdate(MilestoneItem milestoneItem, int newValue)
+	{
+		milestoneItem.CurrentValue = newValue;
+		var entry = _dbContext.Entry(milestoneItem);
+		if (entry.State != EntityState.Detached)
+		{
+			entry.OriginalValues.SetValues(entry.CurrentValues);
+			entry.State = EntityState.Unchanged;
+		}
+	}
+
+	private void SyncChecklistCompletionAfterServiceUpdate(MilestoneItem milestoneItem, bool isCompleted)
+	{
+		milestoneItem.IsCompleted = isCompleted;
+		var entry = _dbContext.Entry(milestoneItem);
+		if (entry.State != EntityState.Detached)
+		{
+			entry.OriginalValues.SetValues(entry.CurrentValues);
+			entry.State = EntityState.Unchanged;
+		}
 	}
 
 	private void LoadHabitsFromDb()

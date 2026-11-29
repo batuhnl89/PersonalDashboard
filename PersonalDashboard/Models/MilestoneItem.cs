@@ -9,7 +9,8 @@ namespace PersonalDashboard.Models
     public enum MilestoneType
     {
         Checklist = 0,
-        Numeric = 1
+        Numeric = 1,
+        Simple = 2
     }
 
     public class MilestoneItem : INotifyPropertyChanged
@@ -66,6 +67,11 @@ namespace PersonalDashboard.Models
                 if (_type == value) return;
                 _type = value;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(IsSimple));
+                OnPropertyChanged(nameof(IsChecklist));
+                OnPropertyChanged(nameof(ShowProgressPlaceholder));
+                OnPropertyChanged(nameof(HasChecklistItems));
+                OnPropertyChanged(nameof(IsChecklistEmpty));
                 OnPropertyChanged(nameof(ProgressPercentage));
                 OnPropertyChanged(nameof(IsCompleted));
             }
@@ -191,6 +197,8 @@ namespace PersonalDashboard.Models
             OnPropertyChanged(nameof(CompletedChecklistCount));
             OnPropertyChanged(nameof(TotalChecklistCount));
             OnPropertyChanged(nameof(ChecklistProgressText));
+            OnPropertyChanged(nameof(HasChecklistItems));
+            OnPropertyChanged(nameof(IsChecklistEmpty));
         }
 
         private void ChecklistItem_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -204,6 +212,8 @@ namespace PersonalDashboard.Models
             }
         }
 
+        public bool IsSimple => Type == MilestoneType.Simple;
+
         public bool IsChecklist => Type == MilestoneType.Checklist;
 
         public bool ShowProgressPlaceholder => Type == MilestoneType.Numeric;
@@ -212,12 +222,21 @@ namespace PersonalDashboard.Models
 
         public int TotalChecklistCount => ChecklistItems?.Count ?? 0;
 
+        public bool HasChecklistItems => IsChecklist && TotalChecklistCount > 0;
+
+        public bool IsChecklistEmpty => IsChecklist && TotalChecklistCount == 0;
+
         public string ChecklistProgressText => TotalChecklistCount == 0 ? "0/0" : $"{CompletedChecklistCount}/{TotalChecklistCount}";
 
         public int ProgressPercentage
         {
             get
             {
+                if (_type == MilestoneType.Simple)
+                {
+                    return _isCompleted ? 100 : 0;
+                }
+
                 if (_type == MilestoneType.Checklist)
                 {
                     if (ChecklistItems == null || ChecklistItems.Count == 0) return 0;

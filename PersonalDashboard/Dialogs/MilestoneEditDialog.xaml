@@ -476,25 +476,17 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="0,0,6,0">
+                <TextBlock Text="Type *" Foreground="#AAA3A5" Margin="0,0,0,4" />
+                <ComboBox x:Name="TypeBox" SelectionChanged="TypeBox_SelectionChanged" Margin="0,0,0,4" Style="{StaticResource DarkComboBox}" />
+                <TextBlock x:Name="TypeHintText" Text="Select how this milestone tracks progress." Foreground="#858084" FontSize="11" Margin="0,0,0,12" />
+
                 <TextBlock Text="Title *" Foreground="#AAA3A5" Margin="0,0,0,4" />
                 <TextBox Text="{Binding Title, Mode=TwoWay}" Background="#262626" Foreground="#F0ECEC" BorderBrush="#414141" Margin="0,0,0,12" Padding="6,4" />
 
                 <TextBlock Text="Description" Foreground="#AAA3A5" Margin="0,0,0,4" />
                 <TextBox Text="{Binding Description, Mode=TwoWay}" Background="#262626" Foreground="#F0ECEC" BorderBrush="#414141" Margin="0,0,0,12" Padding="6,4" AcceptsReturn="True" Height="60" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" />
 
-                <TextBlock Text="Type" Foreground="#AAA3A5" Margin="0,0,0,4" />
-                <ComboBox x:Name="TypeBox" SelectedItem="{Binding Type, Mode=TwoWay}" SelectionChanged="TypeBox_SelectionChanged" Margin="0,0,0,12" Style="{StaticResource DarkComboBox}" />
-
                 <StackPanel x:Name="NumericFields" Visibility="Collapsed">
-                    <StackPanel.Style>
-                        <Style TargetType="StackPanel">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Type}" Value="Numeric">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </StackPanel.Style>
                     <TextBlock Text="Target Value" Foreground="#AAA3A5" Margin="0,0,0,4" />
                     <TextBox Text="{Binding TargetValue, Mode=TwoWay}" Background="#262626" Foreground="#F0ECEC" BorderBrush="#414141" Margin="0,0,0,12" Padding="6,4" />
 

@@ -66,6 +66,125 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="NumericStepperButton" TargetType="Button">
+            <Setter Property="Background" Value="#303030" />
+            <Setter Property="Foreground" Value="#D5CECE" />
+            <Setter Property="BorderBrush" Value="#414141" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3C3C3C" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#5A5A5A" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7A7A7A" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#484848" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#6A6A6A" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="MilestoneInlineTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#262626" />
+            <Setter Property="Foreground" Value="#F0F0F0" />
+            <Setter Property="CaretBrush" Value="#F0F0F0" />
+            <Setter Property="BorderBrush" Value="#414141" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#5A5A5A" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7A7A7A" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="MilestoneGhostButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#A7A0A0" />
+            <Setter Property="BorderBrush" Value="#3D3D3D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#343434" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#555555" />
+                                <Setter Property="Foreground" Value="#E0E0E0" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7A7A7A" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3E3E3E" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="DarkSortComboBox" TargetType="ComboBox">
             <Setter Property="Background" Value="#303030" />
             <Setter Property="Foreground" Value="#F2F2F2" />
@@ -746,9 +865,33 @@
                                                     </Border>
                                                 </Popup>
                                                 </Grid>
-                                                <Border Grid.Row="1" Visibility="Collapsed" BorderBrush="#3A3A3A" BorderThickness="1,0,0,1" Background="Transparent" Margin="0,8,0,0" MouseLeftButtonUp="MilestoneCard_MouseLeftButtonUp">
+                                                <Border Grid.Row="1" Visibility="Collapsed" BorderBrush="#3A3A3A" BorderThickness="0,1,0,0" Padding="0,8,0,0" Background="Transparent" Margin="0,8,0,0" MouseLeftButtonUp="MilestoneCard_MouseLeftButtonUp">
                                                     <StackPanel>
-                                                        <TextBlock Text="{Binding ChecklistProgressText}" Foreground="#A0A0A0" FontSize="11" Margin="0,0,0,4" Visibility="{Binding IsChecklist, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                        <CheckBox Margin="0,2,6,2"
+                                                                  IsChecked="{Binding IsCompleted, Mode=OneWay}"
+                                                                  Style="{StaticResource TaskCheckBox}"
+                                                                  Visibility="{Binding IsSimple, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                                  Checked="SimpleMilestoneCheckBox_Changed"
+                                                                  Unchecked="SimpleMilestoneCheckBox_Changed">
+                                                            <CheckBox.Content>
+                                                                <TextBlock FontSize="12" Margin="2,0,0,0">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock">
+                                                                            <Setter Property="Text" Value="To Do" />
+                                                                            <Setter Property="Foreground" Value="#E0E0E0" />
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                                                    <Setter Property="Text" Value="Done" />
+                                                                                    <Setter Property="Foreground" Value="#7F9E8A" />
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                </TextBlock>
+                                                            </CheckBox.Content>
+                                                        </CheckBox>
+                                                        <TextBlock Text="No checklist items yet" Foreground="#858084" FontSize="11" Margin="0,0,0,4" Visibility="{Binding IsChecklistEmpty, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                        <TextBlock Text="{Binding ChecklistProgressText}" Foreground="#A0A0A0" FontSize="11" Margin="0,0,0,4" Visibility="{Binding HasChecklistItems, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                         <ItemsControl ItemsSource="{Binding ChecklistItems}" Visibility="{Binding IsChecklist, Converter={StaticResource BoolToVisibilityConverter}}">
                                                             <ItemsControl.ItemTemplate>
                                                                 <DataTemplate>
@@ -769,25 +912,46 @@
                                                                 </DataTemplate>
                                                             </ItemsControl.ItemTemplate>
                                                         </ItemsControl>
-                                                        <StackPanel Margin="0,4,0,0" Visibility="{Binding ShowProgressPlaceholder, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                        <StackPanel Margin="0,2,0,0" Visibility="{Binding ShowProgressPlaceholder, Converter={StaticResource BoolToVisibilityConverter}}">
                                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                                 <TextBlock Text="{Binding CurrentValue}" VerticalAlignment="Center" FontSize="12" Foreground="#E0E0E0" FontWeight="Normal" />
                                                                 <TextBlock Text="/" VerticalAlignment="Center" FontSize="12" Foreground="#E0E0E0" FontWeight="Normal" />
                                                                 <TextBlock Text="{Binding TargetValue}" VerticalAlignment="Center" FontSize="12" Foreground="#E0E0E0" FontWeight="Normal" />
                                                                 <TextBlock Text="{Binding Unit}" VerticalAlignment="Center" Margin="2,0,0,0" FontSize="12" Foreground="#E0E0E0" FontWeight="Normal" />
                                                             </StackPanel>
-                                                            <ProgressBar Maximum="100" Value="{Binding ProgressPercentage, Mode=OneWay}" Height="6" Margin="0,8,0,8" Foreground="#7F9E8A" Background="#3A3A3A" />
-                                                            <StackPanel Orientation="Horizontal">
-                                                                <Button Content="-" Click="MilestoneMinusButton_Click" Tag="{Binding}" Style="{StaticResource MilestoneEditButton}" Width="26" Height="26" Focusable="False" />
-                                                                <TextBox Width="64" Text="{Binding CurrentValue, Mode=OneWay}" Background="#2D2D30" BorderBrush="#3A3A3A" BorderThickness="1" Foreground="#F0F0F0" Padding="4" FontSize="12" Margin="6,0,0,0" />
-                                                                <Button Content="+" Click="MilestonePlusButton_Click" Tag="{Binding}" Style="{StaticResource MilestoneAddButton}" Margin="6,0,0,0" />
-                                                                <Button Content="Set" Click="MilestoneSetProgressButton_Click" Tag="{Binding}" Style="{StaticResource MilestoneAddButton}" Margin="6,0,0,0" />
+                                                            <ProgressBar Maximum="100" Value="{Binding ProgressPercentage, Mode=OneWay}" Style="{StaticResource MicroProgressBar}" Height="6" Margin="0,8,0,8" Foreground="#7F9E8A" Background="#3A3A3A" />
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <Button Content="−" Click="MilestoneMinusButton_Click" Tag="{Binding}" Style="{StaticResource NumericStepperButton}" />
+                                                                <TextBox Width="56" Text="{Binding CurrentValue, Mode=OneWay}" Style="{StaticResource MilestoneInlineTextBox}" HorizontalContentAlignment="Center" Margin="4,0,0,0" />
+                                                                <Button Content="+" Click="MilestonePlusButton_Click" Tag="{Binding}" Style="{StaticResource NumericStepperButton}" Margin="4,0,0,0" />
+                                                                <Button Content="Set" Click="MilestoneSetProgressButton_Click" Tag="{Binding}" Style="{StaticResource MilestoneAddButton}" Height="26" Padding="10,0" Margin="4,0,0,0" />
                                                             </StackPanel>
                                                         </StackPanel>
-                                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0" Visibility="{Binding IsChecklist, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                            <TextBox Width="140" Background="#2D2D30" BorderBrush="#3A3A3A" BorderThickness="1" Foreground="#F0F0F0" Padding="4" FontSize="12" />
-                                                            <Button Content="Add" Click="AddChecklistItem_Click" Tag="{Binding}" Style="{StaticResource MilestoneAddButton}" Margin="6,0,0,0" />
-                                                        </StackPanel>
+                                                        <Grid Margin="0,6,0,0" Visibility="{Binding IsChecklist, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Button Content="+ Add checklist item"
+                                                                    Click="ShowAddChecklistItem_Click"
+                                                                    HorizontalAlignment="Left"
+                                                                    Style="{StaticResource MilestoneGhostButton}" />
+                                                            <StackPanel Orientation="Horizontal" Visibility="Collapsed">
+                                                                <TextBox Width="150"
+                                                                         Tag="{Binding}"
+                                                                         Style="{StaticResource MilestoneInlineTextBox}"
+                                                                         KeyDown="ChecklistItemInput_KeyDown" />
+                                                                <Button Content="Add"
+                                                                        Click="AddChecklistItem_Click"
+                                                                        Tag="{Binding}"
+                                                                        Style="{StaticResource MilestoneAddButton}"
+                                                                        Height="26"
+                                                                        Padding="10,0"
+                                                                        Margin="4,0,0,0" />
+                                                                <Button Content="Cancel"
+                                                                        Click="CancelAddChecklistItem_Click"
+                                                                        Style="{StaticResource MilestoneGhostButton}"
+                                                                        Height="26"
+                                                                        Padding="8,0"
+                                                                        Margin="4,0,0,0" />
+                                                            </StackPanel>
+                                                        </Grid>
                                                     </StackPanel>
                                                 </Border>
                                             </Grid>
