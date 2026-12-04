@@ -157,7 +157,7 @@ namespace PersonalDashboard.Views
             if (VM == null || habit == null) return;
 
             string displayTitle = string.IsNullOrWhiteSpace(habit.Title) ? "Untitled Habit" : habit.Title;
-            var confirm = new DeleteConfirmDialog(displayTitle)
+            var confirm = new DeleteConfirmDialog(displayTitle, "habit")
             {
                 Owner = Window.GetWindow(this)
             };

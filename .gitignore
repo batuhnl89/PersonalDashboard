@@ -266,4 +266,6 @@ FodyWeavers.xsd
 *.sqlite
 *.sqlite3
 DB_Backup_*/
+NotesExport_*/
+theme.txt
 AGENTS.md

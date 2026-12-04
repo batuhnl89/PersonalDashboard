@@ -11,6 +11,7 @@ namespace PersonalDashboard.Models
         private string _title = string.Empty;
         private string _content = string.Empty;
         private DateTime _createdAt = DateTime.Now;
+        private DateTime? _updatedAt;
         private bool _isPinned;
 
         public int Id { get; set; }
@@ -53,6 +54,22 @@ namespace PersonalDashboard.Models
                 OnPropertyChanged(nameof(DateDisplay));
             }
         }
+
+        public DateTime? UpdatedAt
+        {
+            get => _updatedAt;
+            set
+            {
+                if (_updatedAt == value) return;
+                _updatedAt = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(UpdatedAtDisplay));
+            }
+        }
+
+        public string UpdatedAtDisplay => _updatedAt.HasValue
+            ? $"Updated {_updatedAt.Value.ToString("dd MMM yyyy, HH:mm", CultureInfo.InvariantCulture)}"
+            : string.Empty;
 
         public string DateDisplay => _createdAt.Date == DateTime.Today
             ? "TODAY"

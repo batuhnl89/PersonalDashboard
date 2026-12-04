@@ -143,6 +143,40 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 
 	public ObservableCollection<TaskItem> SelectedDayTasks { get; } = new ObservableCollection<TaskItem>();
 
+	private string _taskSearchText = string.Empty;
+
+	public string TaskSearchText
+	{
+		get => _taskSearchText;
+		set
+		{
+			string normalized = value ?? string.Empty;
+			if (_taskSearchText != normalized)
+			{
+				_taskSearchText = normalized;
+				OnPropertyChanged();
+				RefreshWeeklyPlanner();
+			}
+		}
+	}
+
+	private string _taskStatusFilter = "All";
+
+	public string TaskStatusFilter
+	{
+		get => _taskStatusFilter;
+		set
+		{
+			string normalized = string.IsNullOrWhiteSpace(value) ? "All" : value;
+			if (_taskStatusFilter != normalized)
+			{
+				_taskStatusFilter = normalized;
+				OnPropertyChanged();
+				RefreshWeeklyPlanner();
+			}
+		}
+	}
+
 	public int WeeklyTotalTasks => WeeklySummaries.Sum((DaySummary d) => d.TaskCount);
 
 	public int WeeklyCompletedTasks => WeeklySummaries.Sum((DaySummary d) => d.CompletedCount);
@@ -401,6 +435,27 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 
 	public RelayCommand TogglePinCommand { get; }
 
+	private NoteItem? _selectedNote;
+
+	public NoteItem? SelectedNote
+	{
+		get => _selectedNote;
+		set
+		{
+			if (_selectedNote != value)
+			{
+				_selectedNote = value;
+				OnPropertyChanged();
+			}
+		}
+	}
+
+	public RelayCommand OpenNoteCommand { get; }
+
+	public RelayCommand OpenGoalCommand { get; }
+
+	public RelayCommand MoveTaskToTodayCommand { get; }
+
 	public int TotalNotes => Notes.Count;
 
 	public int NotesCount => TotalNotes;
@@ -514,6 +569,45 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 		ToggleSidebarCommand = new RelayCommand((object? parameter) =>
 		{
 			IsSidebarExpanded = !IsSidebarExpanded;
+		});
+		OpenNoteCommand = new RelayCommand((object? parameter) =>
+		{
+			if (parameter is NoteItem noteItem)
+			{
+				SelectedNote = noteItem;
+			}
+			CurrentView = "Notes";
+		});
+		OpenGoalCommand = new RelayCommand((object? parameter) =>
+		{
+			if (parameter is GoalItem goalItem)
+			{
+				foreach (GoalItem g in Goals)
+				{
+					g.IsSelected = false;
+				}
+				goalItem.IsSelected = true;
+				SelectedGoal = goalItem;
+			}
+			CurrentView = "Goals";
+		});
+		MoveTaskToTodayCommand = new RelayCommand((object? parameter) =>
+		{
+			if (parameter is TaskItem taskItem)
+			{
+				taskItem.DueDate = CurrentDate;
+				try
+				{
+					_dbContext.Entry(taskItem).Property((TaskItem t) => t.DueDate).IsModified = true;
+					_dbContext.SaveChanges();
+				}
+				catch (Exception ex)
+				{
+					System.Diagnostics.Debug.WriteLine($"Failed to move task to today: {ex.Message}");
+				}
+				RefreshAllGroupsAndStatistics();
+				RefreshWeeklyPlanner();
+			}
 		});
 		MilestonePlusCommand = new RelayCommand((object? parameter) =>
 		{
@@ -1022,13 +1116,14 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 				try
 				{
 					_dbContext.Entry(taskItem).Property((TaskItem t) => t.IsCompleted).IsModified = true;
+					_dbContext.Entry(taskItem).Property((TaskItem t) => t.CompletedAt).IsModified = true;
 					_dbContext.SaveChanges();
 				}
 				catch (Exception ex)
 				{
 					_isRevertingTaskCompletion = true;
 					taskItem.IsCompleted = !taskItem.IsCompleted;
-					MessageBox.Show("Görev kaydedilemedi: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Hand);
+					MessageBox.Show("Failed to save task: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Hand);
 				}
 				finally
 				{
@@ -1119,6 +1214,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 		{
 			return;
 		}
+		note.UpdatedAt = DateTime.Now;
 		NoteItem? tracked = _dbContext.Notes.Local.FirstOrDefault((NoteItem n) => n.Id == note.Id);
 		try
 		{
@@ -1127,6 +1223,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 				tracked.Title = note.Title;
 				tracked.Content = note.Content;
 				tracked.CreatedAt = note.CreatedAt;
+				tracked.UpdatedAt = note.UpdatedAt;
 				tracked.IsPinned = note.IsPinned;
 			}
 			else if (note.Id > 0 && _dbContext.Entry(note).State == EntityState.Detached)
@@ -1419,6 +1516,29 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 		}
 	}
 
+	private bool MatchesTaskFilter(TaskItem task)
+	{
+		if (TaskStatusFilter == "Active" && task.IsCompleted)
+		{
+			return false;
+		}
+		if (TaskStatusFilter == "Completed" && !task.IsCompleted)
+		{
+			return false;
+		}
+		if (!string.IsNullOrWhiteSpace(TaskSearchText))
+		{
+			string query = TaskSearchText.Trim();
+			bool matchTitle = !string.IsNullOrEmpty(task.Title) && task.Title.Contains(query, StringComparison.OrdinalIgnoreCase);
+			bool matchDesc = !string.IsNullOrEmpty(task.Description) && task.Description.Contains(query, StringComparison.OrdinalIgnoreCase);
+			if (!matchTitle && !matchDesc)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public void RefreshWeeklyPlanner()
 	{
 		WeeklySummaries.Clear();
@@ -1441,14 +1561,14 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 				IsSelected = (date.Date == SelectedDate),
 				IsLast = (i == 6)
 			};
-			foreach (TaskItem item in list)
+			foreach (TaskItem item in list.Where(MatchesTaskFilter))
 			{
 				dayColumn.Tasks.Add(item);
 			}
 			WeekColumns.Add(dayColumn);
 		}
 		SelectedDayTasks.Clear();
-		foreach (TaskItem item2 in AllTasks.Where((TaskItem t) => t.DueDate.HasValue && t.DueDate.Value.Date == SelectedDate))
+		foreach (TaskItem item2 in AllTasks.Where((TaskItem t) => t.DueDate.HasValue && t.DueDate.Value.Date == SelectedDate).Where(MatchesTaskFilter))
 		{
 			SelectedDayTasks.Add(item2);
 		}
@@ -2475,6 +2595,20 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 					dailyCounts[group.Key] += group.Select(x => x.Id).Distinct().Count();
 				}
 			}
+
+			var completedTasks = _dbContext.Tasks
+				.AsNoTracking()
+				.Where((TaskItem t) => t.IsCompleted && t.CompletedAt.HasValue && t.CompletedAt.Value >= startDate && t.CompletedAt.Value < endDateExclusive)
+				.Select((TaskItem t) => new { t.Id, CompletedDate = t.CompletedAt!.Value })
+				.ToList();
+
+			foreach (var group in completedTasks.GroupBy(x => x.CompletedDate.Date))
+			{
+				if (dailyCounts.ContainsKey(group.Key))
+				{
+					dailyCounts[group.Key] += group.Select(x => x.Id).Distinct().Count();
+				}
+			}
 		}
 		catch
 		{
@@ -2508,6 +2642,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
 			item.Date = dayDate;
 			item.DayLabel = dayDate.ToString("ddd", CultureInfo.InvariantCulture).Substring(0, 1);
 			item.IsToday = (dayDate == today);
+			item.ActivityCount = count;
 			item.Score = barHeight;
 		}
 	}

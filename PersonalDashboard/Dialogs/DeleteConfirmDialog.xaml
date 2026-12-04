@@ -1,11 +1,11 @@
-<Window x:Class="PersonalDashboard.Dialogs.DeleteConfirmDialog"
+﻿<Window x:Class="PersonalDashboard.Dialogs.DeleteConfirmDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Confirm Delete" Height="240" Width="420"
         Icon="pack://application:,,,/Assets/app.ico"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner"
-        Background="#292929"
+        Background="{DynamicResource Brush.Surface}"
         Style="{StaticResource CustomDialogWindowStyle}">
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -15,16 +15,16 @@
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal">
-            <Path Data="M4,5 H14 M6,5 V3 H12 V5 M5,5 L6,15 H12 L13,5" Stroke="#C77983" StrokeThickness="1.3" Margin="0,0,8,0" VerticalAlignment="Center" />
-            <TextBlock Text="Delete task?" FontSize="16" FontWeight="SemiBold" Foreground="#F0ECEC" />
+            <Path Data="M4,5 H14 M6,5 V3 H12 V5 M5,5 L6,15 H12 L13,5" Stroke="{DynamicResource Brush.RedText}" StrokeThickness="1.3" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <TextBlock x:Name="DeleteTitleText" Text="Delete item?" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
         </StackPanel>
 
         <StackPanel Grid.Row="1" Margin="0,12,0,0">
-            <TextBlock Text="Are you sure you want to delete this task?" Foreground="#AAA3A5" />
-            <Border Background="#2D292B" BorderBrush="#414141" BorderThickness="1" CornerRadius="4" Padding="8,6" Margin="0,8,0,0">
-                <TextBlock x:Name="MessageText" Foreground="#F0ECEC" TextWrapping="Wrap" />
+            <TextBlock x:Name="DeletePromptText" Text="Are you sure you want to delete this item?" Foreground="#AAA3A5" />
+            <Border Background="#2D292B" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="4" Padding="8,6" Margin="0,8,0,0">
+                <TextBlock x:Name="MessageText" Foreground="{DynamicResource Brush.TextPrimary}" TextWrapping="Wrap" />
             </Border>
-            <TextBlock Text="This action cannot be undone." Foreground="#858084" FontSize="11" Margin="0,8,0,0" />
+            <TextBlock Text="This action cannot be undone." Foreground="{DynamicResource Brush.TextMuted}" FontSize="11" Margin="0,8,0,0" />
         </StackPanel>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
@@ -36,8 +36,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#413939" />
-                                <Setter Property="Foreground" Value="#F0ECEC" />
+                                <Setter Property="Background" Value="{DynamicResource Brush.HoverSurface}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
                                 <Setter Property="BorderBrush" Value="#605454" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
@@ -48,9 +48,9 @@
                 </Button.Template>
                 <Button.Style>
                     <Style TargetType="Button">
-                        <Setter Property="Background" Value="#343030" />
-                        <Setter Property="Foreground" Value="#D5CECE" />
-                        <Setter Property="BorderBrush" Value="#454040" />
+                        <Setter Property="Background" Value="{DynamicResource Brush.SurfaceRaised}" />
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}" />
                         <Setter Property="BorderThickness" Value="1" />
                     </Style>
                 </Button.Style>
@@ -63,19 +63,19 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#B65C72" />
-                                <Setter Property="Foreground" Value="#FFFFFF" />
+                                <Setter Property="Background" Value="{DynamicResource Brush.AccentHover}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.AccentForeground}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#87394D" />
+                                <Setter Property="Background" Value="{DynamicResource Brush.AccentPressed}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Button.Template>
                 <Button.Style>
                     <Style TargetType="Button">
-                        <Setter Property="Background" Value="#A34A60" />
-                        <Setter Property="Foreground" Value="#FFFFFF" />
+                        <Setter Property="Background" Value="{DynamicResource Brush.Accent}" />
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.AccentForeground}" />
                         <Setter Property="BorderThickness" Value="0" />
                     </Style>
                 </Button.Style>

@@ -60,7 +60,8 @@ namespace PersonalDashboard.Dialogs
                 return;
             }
 
-            if (_editTask.DueDate.HasValue && _editTask.DueDate.Value.Date < DateTime.Today)
+            bool isNewOrDateChanged = _originalTask.Id == 0 || _editTask.DueDate?.Date != _originalTask.DueDate?.Date;
+            if (isNewOrDateChanged && _editTask.DueDate.HasValue && _editTask.DueDate.Value.Date < DateTime.Today)
             {
                 ErrorText.Text = "Due date cannot be in the past.";
                 ErrorText.Visibility = Visibility.Visible;

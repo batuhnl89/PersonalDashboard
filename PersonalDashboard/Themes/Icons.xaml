@@ -21,7 +21,7 @@
         <Setter Property="Height" Value="14" />
         <Setter Property="Stretch" Value="Uniform" />
         <Setter Property="Fill" Value="Transparent" />
-        <Setter Property="Stroke" Value="#A0A0A0" />
+        <Setter Property="Stroke" Value="{DynamicResource Brush.TextSecondary}" />
         <Setter Property="StrokeThickness" Value="1.3" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="UseLayoutRounding" Value="True" />
@@ -37,7 +37,7 @@
         <Setter Property="Height" Value="7" />
         <Setter Property="Stretch" Value="Uniform" />
         <Setter Property="Fill" Value="Transparent" />
-        <Setter Property="Stroke" Value="{StaticResource Brush.Window}" />
+        <Setter Property="Stroke" Value="{DynamicResource Brush.Window}" />
         <Setter Property="StrokeThickness" Value="2" />
         <Setter Property="StrokeStartLineCap" Value="Round" />
         <Setter Property="StrokeEndLineCap" Value="Round" />

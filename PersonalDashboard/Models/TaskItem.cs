@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Runtime.CompilerServices;
 
 namespace PersonalDashboard.Models
@@ -18,6 +19,7 @@ namespace PersonalDashboard.Models
         private string _project = string.Empty;
         private string _description = string.Empty;
         private DateTime? _dueDate;
+        private DateTime? _completedAt;
         private bool _isCompleted;
         private bool _isUrgent;
         private TaskPriority _priority = TaskPriority.Medium;
@@ -88,6 +90,18 @@ namespace PersonalDashboard.Models
                 if (_dueDate == value) return;
                 _dueDate = value;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(IsOverdue));
+            }
+        }
+
+        public DateTime? CompletedAt
+        {
+            get => _completedAt;
+            set
+            {
+                if (_completedAt == value) return;
+                _completedAt = value;
+                OnPropertyChanged();
             }
         }
 
@@ -98,9 +112,15 @@ namespace PersonalDashboard.Models
             {
                 if (_isCompleted == value) return;
                 _isCompleted = value;
+                _completedAt = value ? (_completedAt ?? DateTime.Now) : null;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(CompletedAt));
+                OnPropertyChanged(nameof(IsOverdue));
             }
         }
+
+        [NotMapped]
+        public bool IsOverdue => !IsCompleted && DueDate.HasValue && DueDate.Value.Date < DateTime.Today;
 
         public bool IsUrgent
         {

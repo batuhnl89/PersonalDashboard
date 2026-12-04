@@ -246,7 +246,7 @@ namespace PersonalDashboard.Views
         {
             if (sender is Button btn && btn.Tag is TaskItem task)
             {
-                var dlg = new DeleteConfirmDialog(task.Title) { Owner = Window.GetWindow(this) };
+                var dlg = new DeleteConfirmDialog(task.Title, "task") { Owner = Window.GetWindow(this) };
                 if (dlg.ShowDialog() == true)
                 {
                     VM.DeleteTaskCommand.Execute(task);
@@ -267,6 +267,56 @@ namespace PersonalDashboard.Views
                     VM.RefreshWeeklyPlanner();
                 }
             }
+        }
+
+        private void TaskStatusFilter_Checked(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is MainViewModel vm && sender is RadioButton rb && rb.Tag is string filter)
+            {
+                vm.TaskStatusFilter = filter;
+            }
+        }
+
+        private void QuickAddTaskBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                SubmitQuickAddTask();
+                e.Handled = true;
+            }
+        }
+
+        private void QuickAddTaskButton_Click(object sender, RoutedEventArgs e)
+        {
+            SubmitQuickAddTask();
+        }
+
+        private void SubmitQuickAddTask()
+        {
+            if (DataContext is not MainViewModel vm)
+                return;
+
+            string title = QuickAddTaskBox.Text?.Trim() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(title))
+                return;
+
+            var dueDate = vm.SelectedDate < DateTime.Today ? DateTime.Today : vm.SelectedDate;
+            var task = new TaskItem
+            {
+                Title = title,
+                DueDate = dueDate,
+                Priority = TaskPriority.Medium
+            };
+
+            using (var db = new AppDbContext())
+            {
+                db.Tasks.Add(task);
+                db.SaveChanges();
+            }
+
+            vm.AllTasks.Add(task);
+            vm.RefreshWeeklyPlanner();
+            QuickAddTaskBox.Text = string.Empty;
         }
     }
 }

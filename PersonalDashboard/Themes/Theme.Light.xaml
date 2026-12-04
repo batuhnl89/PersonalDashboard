@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="Color.Window">#FFF4F4F4</Color>
+    <Color x:Key="Color.TitleBar">#FFEEEEEE</Color>
+    <Color x:Key="Color.Sidebar">#FFEEEEEE</Color>
+    <Color x:Key="Color.Surface">#FFFFFFFF</Color>
+    <Color x:Key="Color.SurfaceInset">#FFF7F7F7</Color>
+    <Color x:Key="Color.SurfaceRaised">#FFEFEFEF</Color>
+    <Color x:Key="Color.TodaySurface">#FFFAFAFA</Color>
+    <Color x:Key="Color.HoverSurface">#FFE8E8E8</Color>
+    <Color x:Key="Color.PressedSurface">#FFDDDDDD</Color>
+    <Color x:Key="Color.InputBg">#FFFFFFFF</Color>
+
+    <Color x:Key="Color.Border">#FFC8C8C8</Color>
+    <Color x:Key="Color.BorderSubtle">#FFDCDCDC</Color>
+
+    <Color x:Key="Color.TextPrimary">#FF111111</Color>
+    <Color x:Key="Color.TextSecondary">#FF666666</Color>
+    <Color x:Key="Color.TextMuted">#FF8C8C8C</Color>
+
+    <Color x:Key="Color.Orange">#FF141414</Color>
+    <Color x:Key="Color.Accent">#FF141414</Color>
+    <Color x:Key="Color.AccentHover">#FF2E2E2E</Color>
+    <Color x:Key="Color.AccentPressed">#FF000000</Color>
+    <Color x:Key="Color.AccentForeground">#FFFFFFFF</Color>
+    <Color x:Key="Color.AccentSoftBg">#FFF0F0F0</Color>
+    <Color x:Key="Color.AccentSoftHover">#FFE6E6E6</Color>
+    <Color x:Key="Color.AccentSoftText">#FF111111</Color>
+    <Color x:Key="Color.AccentSoftBorder">#FFD4D4D4</Color>
+
+    <Color x:Key="Color.Slate">#FF262626</Color>
+    <Color x:Key="Color.SlateText">#FF404040</Color>
+    <Color x:Key="Color.SuccessBg">#FFEAEAEA</Color>
+    <Color x:Key="Color.Red">#FFDC2626</Color>
+    <Color x:Key="Color.RedText">#FFB91C1C</Color>
+    <Color x:Key="Color.DangerBg">#FFFEF2F2</Color>
+    <Color x:Key="Color.DangerBorder">#FFFECACA</Color>
+    <Color x:Key="Color.Warning">#FFD97706</Color>
+
+    <Color x:Key="Color.ScrollThumb">#FFC0C0C0</Color>
+    <Color x:Key="Color.ScrollTrack">#FFEEEEEE</Color>
+    <Color x:Key="Color.ProgressTrack">#FFE0E0E0</Color>
+    <Color x:Key="Color.CheckStroke">#FFFFFFFF</Color>
+
+    <SolidColorBrush x:Key="Brush.Window" Color="{StaticResource Color.Window}" />
+    <SolidColorBrush x:Key="Brush.TitleBar" Color="{StaticResource Color.TitleBar}" />
+    <SolidColorBrush x:Key="Brush.Sidebar" Color="{StaticResource Color.Sidebar}" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.SurfaceInset" Color="{StaticResource Color.SurfaceInset}" />
+    <SolidColorBrush x:Key="Brush.SurfaceRaised" Color="{StaticResource Color.SurfaceRaised}" />
+    <SolidColorBrush x:Key="Brush.TodaySurface" Color="{StaticResource Color.TodaySurface}" />
+    <SolidColorBrush x:Key="Brush.HoverSurface" Color="{StaticResource Color.HoverSurface}" />
+    <SolidColorBrush x:Key="Brush.PressedSurface" Color="{StaticResource Color.PressedSurface}" />
+    <SolidColorBrush x:Key="Brush.InputBg" Color="{StaticResource Color.InputBg}" />
+
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.BorderSubtle" Color="{StaticResource Color.BorderSubtle}" />
+
+    <SolidColorBrush x:Key="Brush.TextPrimary" Color="{StaticResource Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="{StaticResource Color.TextSecondary}" />
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="{StaticResource Color.TextMuted}" />
+
+    <SolidColorBrush x:Key="Brush.Orange" Color="{StaticResource Color.Orange}" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Accent}" />
+    <SolidColorBrush x:Key="Brush.AccentHover" Color="{StaticResource Color.AccentHover}" />
+    <SolidColorBrush x:Key="Brush.AccentPressed" Color="{StaticResource Color.AccentPressed}" />
+    <SolidColorBrush x:Key="Brush.AccentForeground" Color="{StaticResource Color.AccentForeground}" />
+    <SolidColorBrush x:Key="Brush.AccentSoftBg" Color="{StaticResource Color.AccentSoftBg}" />
+    <SolidColorBrush x:Key="Brush.AccentSoftHover" Color="{StaticResource Color.AccentSoftHover}" />
+    <SolidColorBrush x:Key="Brush.AccentSoftText" Color="{StaticResource Color.AccentSoftText}" />
+    <SolidColorBrush x:Key="Brush.AccentSoftBorder" Color="{StaticResource Color.AccentSoftBorder}" />
+
+    <SolidColorBrush x:Key="Brush.Slate" Color="{StaticResource Color.Slate}" />
+    <SolidColorBrush x:Key="Brush.SlateText" Color="{StaticResource Color.SlateText}" />
+    <SolidColorBrush x:Key="Brush.SuccessBg" Color="{StaticResource Color.SuccessBg}" />
+    <SolidColorBrush x:Key="Brush.Red" Color="{StaticResource Color.Red}" />
+    <SolidColorBrush x:Key="Brush.RedText" Color="{StaticResource Color.RedText}" />
+    <SolidColorBrush x:Key="Brush.DangerBg" Color="{StaticResource Color.DangerBg}" />
+    <SolidColorBrush x:Key="Brush.DangerBorder" Color="{StaticResource Color.DangerBorder}" />
+    <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Warning}" />
+
+    <SolidColorBrush x:Key="Brush.ScrollThumb" Color="{StaticResource Color.ScrollThumb}" />
+    <SolidColorBrush x:Key="Brush.ScrollTrack" Color="{StaticResource Color.ScrollTrack}" />
+    <SolidColorBrush x:Key="Brush.ProgressTrack" Color="{StaticResource Color.ProgressTrack}" />
+    <SolidColorBrush x:Key="Brush.CheckStroke" Color="{StaticResource Color.CheckStroke}" />
+
+</ResourceDictionary>

@@ -203,7 +203,7 @@ namespace PersonalDashboard.Views
         private void DeleteMilestoneButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button btn || btn.Tag is not MilestoneItem milestone) return;
-            var dlg = new DeleteConfirmDialog(milestone.Title) { Owner = Window.GetWindow(this) };
+            var dlg = new DeleteConfirmDialog(milestone.Title, "milestone") { Owner = Window.GetWindow(this) };
             if (dlg.ShowDialog() != true) return;
             if (ReferenceEquals(milestone, _expandedMilestone))
             {
@@ -541,7 +541,7 @@ namespace PersonalDashboard.Views
         {
             if (sender is Button btn && btn.Tag is GoalItem goal)
             {
-                var dlg = new DeleteConfirmDialog(goal.Title) { Owner = Window.GetWindow(this) };
+                var dlg = new DeleteConfirmDialog(goal.Title, "goal") { Owner = Window.GetWindow(this) };
                 if (dlg.ShowDialog() == true)
                 {
                     foreach (var t in VM!.AllTasks.Where(t => t.GoalId == goal.Id))

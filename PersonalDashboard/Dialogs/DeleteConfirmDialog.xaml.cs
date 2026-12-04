@@ -4,10 +4,13 @@ namespace PersonalDashboard.Dialogs
 {
     public partial class DeleteConfirmDialog : Window
     {
-        public DeleteConfirmDialog(string taskTitle)
+        public DeleteConfirmDialog(string itemTitle, string itemType = "task")
         {
             InitializeComponent();
-            MessageText.Text = $"Delete \"{taskTitle}\"? This cannot be undone.";
+            string normalizedType = string.IsNullOrWhiteSpace(itemType) ? "item" : itemType.Trim().ToLowerInvariant();
+            DeleteTitleText.Text = $"Delete {normalizedType}?";
+            DeletePromptText.Text = $"Are you sure you want to delete this {normalizedType}?";
+            MessageText.Text = $"\"{itemTitle}\"";
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e) => DialogResult = false;

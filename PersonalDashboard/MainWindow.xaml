@@ -15,7 +15,7 @@
         MinHeight="820"
         MinWidth="1180"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource Brush.Window}"
+        Background="{DynamicResource Brush.Window}"
         FontFamily="{StaticResource Font.UI}"
         TextOptions.TextFormattingMode="Display"
         TextOptions.TextRenderingMode="ClearType"
@@ -43,7 +43,7 @@
             <Setter Property="Width" Value="42" />
             <Setter Property="Height" Value="34" />
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#B0ACAC" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Cursor" Value="Arrow" />
@@ -56,11 +56,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#2C2A2A" />
-                                <Setter Property="Foreground" Value="#F0ECEC" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource Brush.HoverSurface}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#363333" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource Brush.PressedSurface}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -76,11 +76,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#A34563" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource Brush.Red}" />
                                 <Setter Property="Foreground" Value="#FFFFFF" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#87394D" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource Brush.Red}" />
                                 <Setter Property="Foreground" Value="#FFFFFF" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -89,10 +89,10 @@
             </Setter>
         </Style>
         <Style TargetType="ToolTip">
-            <Setter Property="Background" Value="#292929" />
-            <Setter Property="BorderBrush" Value="#494949" />
+            <Setter Property="Background" Value="{DynamicResource Brush.Surface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Foreground" Value="#E0E0E0" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
             <Setter Property="Padding" Value="10" />
             <Setter Property="MaxWidth" Value="320" />
             <Setter Property="Template">
@@ -107,7 +107,7 @@
         </Style>
     </Window.Resources>
 
-    <Border x:Name="RootWindowBorder" BorderBrush="#332F2F" BorderThickness="1">
+    <Border x:Name="RootWindowBorder" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
         <Border.Style>
             <Style TargetType="Border">
                 <Setter Property="Padding" Value="0" />
@@ -125,7 +125,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0" Background="#1D1D1D" BorderBrush="#2D2A2A" BorderThickness="0,0,0,1" SnapsToDevicePixels="True">
+            <Border Grid.Row="0" Background="{DynamicResource Brush.TitleBar}" BorderBrush="{DynamicResource Brush.BorderSubtle}" BorderThickness="0,0,0,1" SnapsToDevicePixels="True">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -140,7 +140,7 @@
                                VerticalAlignment="Center"
                                SnapsToDevicePixels="True" />
                         <TextBlock Text="PersonalDashboard"
-                                   Foreground="#D6D2D2"
+                                   Foreground="{DynamicResource Brush.TextPrimary}"
                                    FontSize="12"
                                    FontWeight="SemiBold"
                                    VerticalAlignment="Center"
@@ -216,7 +216,8 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-        <Grid Grid.Column="0" Width="{Binding IsSidebarExpanded, Converter={StaticResource BoolToWidthConverter}, ConverterParameter=200}" Background="#2B2B2B" SnapsToDevicePixels="True" UseLayoutRounding="True" ClipToBounds="False">
+        <Border Grid.Column="0" Width="{Binding IsSidebarExpanded, Converter={StaticResource BoolToWidthConverter}, ConverterParameter=200}" Background="{DynamicResource Brush.Sidebar}" BorderBrush="{DynamicResource Brush.BorderSubtle}" BorderThickness="0,0,1,0" SnapsToDevicePixels="True" UseLayoutRounding="True" ClipToBounds="False">
+        <Grid SnapsToDevicePixels="True" UseLayoutRounding="True" ClipToBounds="False">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
@@ -224,19 +225,22 @@
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="6,8" HorizontalAlignment="Left">
-                <Button Command="{Binding ToggleSidebarCommand}" Style="{StaticResource SidebarItemButton}" Width="32" Height="32" Padding="0" HorizontalContentAlignment="Center">
-                <Path Data="{StaticResource Icon.Sidebar}" Width="16" Height="16" Style="{StaticResource Icon.Section}" />
-            </Button>
-                <TextBlock Text="PD" Margin="8,0,0,0" Foreground="White" VerticalAlignment="Center" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}" />
+                <Button Command="{Binding ToggleSidebarCommand}" Style="{StaticResource SidebarItemButton}" Width="32" Height="32" Padding="0" HorizontalContentAlignment="Center" ToolTip="Toggle Sidebar">
+                    <Path Data="{StaticResource Icon.Sidebar}" Width="16" Height="16" Style="{StaticResource Icon.Section}" />
+                </Button>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Image Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}" Width="15" Height="15" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" SnapsToDevicePixels="True" />
+                    <TextBlock Text="PersonalDashboard" Margin="6,0,0,0" Foreground="{DynamicResource Brush.TextPrimary}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
             </StackPanel>
 
             <StackPanel Grid.Row="1" Margin="4,0">
-                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Overview">
+                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Overview" ToolTip="Overview">
                     <Button.Style>
                         <Style BasedOn="{StaticResource SidebarItemButton}" TargetType="Button">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding CurrentView}" Value="Overview">
-                                    <Setter Property="Background" Value="#38332F" />
+                                    <Setter Property="Background" Value="{DynamicResource Brush.AccentSoftBg}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -247,18 +251,18 @@
                                 <Style BasedOn="{StaticResource Icon.Section}" TargetType="Path">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding CurrentView}" Value="Overview">
-                                            <Setter Property="Stroke" Value="#A34563" />
+                                            <Setter Property="Stroke" Value="{DynamicResource Brush.Accent}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Path.Style>
                         </Path>
-                        <TextBlock Text="Overview" Foreground="#A0A0A0" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="Overview" Foreground="{DynamicResource Brush.TextSecondary}" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding CurrentView}" Value="Overview">
-                                        <Setter Property="Foreground" Value="#D6D6D0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -266,12 +270,12 @@
                     </TextBlock>
                     </StackPanel>
                 </Button>
-                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Tasks">
+                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Tasks" ToolTip="Tasks">
                     <Button.Style>
                         <Style BasedOn="{StaticResource SidebarItemButton}" TargetType="Button">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding CurrentView}" Value="Tasks">
-                                    <Setter Property="Background" Value="#38332F" />
+                                    <Setter Property="Background" Value="{DynamicResource Brush.AccentSoftBg}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -282,18 +286,18 @@
                                 <Style BasedOn="{StaticResource Icon.Section}" TargetType="Path">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding CurrentView}" Value="Tasks">
-                                            <Setter Property="Stroke" Value="#A34563" />
+                                            <Setter Property="Stroke" Value="{DynamicResource Brush.Accent}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Path.Style>
                         </Path>
-                        <TextBlock Text="Tasks" Foreground="#A0A0A0" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="Tasks" Foreground="{DynamicResource Brush.TextSecondary}" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding CurrentView}" Value="Tasks">
-                                        <Setter Property="Foreground" Value="#D6D6D0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -301,12 +305,12 @@
                     </TextBlock>
                     </StackPanel>
                 </Button>
-                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Notes">
+                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Notes" ToolTip="Notes">
                     <Button.Style>
                         <Style BasedOn="{StaticResource SidebarItemButton}" TargetType="Button">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding CurrentView}" Value="Notes">
-                                    <Setter Property="Background" Value="#38332F" />
+                                    <Setter Property="Background" Value="{DynamicResource Brush.AccentSoftBg}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -317,18 +321,18 @@
                                 <Style BasedOn="{StaticResource Icon.Section}" TargetType="Path">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding CurrentView}" Value="Notes">
-                                            <Setter Property="Stroke" Value="#A34563" />
+                                            <Setter Property="Stroke" Value="{DynamicResource Brush.Accent}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Path.Style>
                         </Path>
-                        <TextBlock Text="Notes" Foreground="#A0A0A0" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="Notes" Foreground="{DynamicResource Brush.TextSecondary}" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding CurrentView}" Value="Notes">
-                                        <Setter Property="Foreground" Value="#D6D6D0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -336,12 +340,12 @@
                     </TextBlock>
                     </StackPanel>
                 </Button>
-                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Daily Habits">
+                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Daily Habits" ToolTip="Daily Habits">
                     <Button.Style>
                         <Style BasedOn="{StaticResource SidebarItemButton}" TargetType="Button">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding CurrentView}" Value="Daily Habits">
-                                    <Setter Property="Background" Value="#38332F" />
+                                    <Setter Property="Background" Value="{DynamicResource Brush.AccentSoftBg}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -352,18 +356,18 @@
                                 <Style BasedOn="{StaticResource Icon.Section}" TargetType="Path">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding CurrentView}" Value="Daily Habits">
-                                            <Setter Property="Stroke" Value="#A34563" />
+                                            <Setter Property="Stroke" Value="{DynamicResource Brush.Accent}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Path.Style>
                         </Path>
-                        <TextBlock Text="Daily Habits" Foreground="#A0A0A0" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="Daily Habits" Foreground="{DynamicResource Brush.TextSecondary}" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding CurrentView}" Value="Daily Habits">
-                                        <Setter Property="Foreground" Value="#D6D6D0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -371,12 +375,12 @@
                     </TextBlock>
                     </StackPanel>
                 </Button>
-                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Goals">
+                <Button Height="32" Margin="0,2" Command="{Binding NavigateCommand}" CommandParameter="Goals" ToolTip="Goals">
                     <Button.Style>
                         <Style BasedOn="{StaticResource SidebarItemButton}" TargetType="Button">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding CurrentView}" Value="Goals">
-                                    <Setter Property="Background" Value="#38332F" />
+                                    <Setter Property="Background" Value="{DynamicResource Brush.AccentSoftBg}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -387,18 +391,18 @@
                                 <Style BasedOn="{StaticResource Icon.Section}" TargetType="Path">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding CurrentView}" Value="Goals">
-                                            <Setter Property="Stroke" Value="#A34563" />
+                                            <Setter Property="Stroke" Value="{DynamicResource Brush.Accent}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Path.Style>
                         </Path>
-                        <TextBlock Text="Goals" Foreground="#A0A0A0" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="Goals" Foreground="{DynamicResource Brush.TextSecondary}" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding CurrentView}" Value="Goals">
-                                        <Setter Property="Foreground" Value="#D6D6D0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -408,13 +412,43 @@
                 </Button>
             </StackPanel>
 
-            <Button Grid.Row="2" Style="{StaticResource SidebarItemButton}" Height="32" Margin="4,0,4,8">
+            <Button Grid.Row="2" Height="32" Margin="4,0,4,8" Command="{Binding NavigateCommand}" CommandParameter="Settings" ToolTip="Settings">
+                <Button.Style>
+                    <Style BasedOn="{StaticResource SidebarItemButton}" TargetType="Button">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding CurrentView}" Value="Settings">
+                                <Setter Property="Background" Value="{DynamicResource Brush.AccentSoftBg}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Path Data="{StaticResource Icon.Settings}" Width="16" Height="16" Style="{StaticResource Icon.Section}" />
-                    <TextBlock Text="Settings" Foreground="#A0A0A0" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <Path Data="{StaticResource Icon.Settings}" Width="16" Height="16">
+                        <Path.Style>
+                            <Style BasedOn="{StaticResource Icon.Section}" TargetType="Path">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="Settings">
+                                        <Setter Property="Stroke" Value="{DynamicResource Brush.Accent}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Path.Style>
+                    </Path>
+                    <TextBlock Text="Settings" Foreground="{DynamicResource Brush.TextSecondary}" Margin="8,0,0,0" Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="Settings">
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </StackPanel>
             </Button>
         </Grid>
+        </Border>
 
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
@@ -422,7 +456,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0" Background="{StaticResource Brush.BorderSubtle}" />
+            <Border Grid.Row="0" Background="{DynamicResource Brush.BorderSubtle}" />
 
             <Grid Grid.Row="1" Margin="0">
             </Grid>
@@ -488,7 +522,7 @@
                         Height="44"
                         Margin="22,0,22,0"
                         VerticalAlignment="Center"
-                        Background="{StaticResource Brush.Border}" />
+                        Background="{DynamicResource Brush.Border}" />
 
                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Greeting}" Style="{StaticResource Text.Greeting}" />
@@ -552,7 +586,7 @@
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding IsCompleted}" Value="True">
                                                                     <Setter Property="TextDecorations" Value="Strikethrough" />
-                                                                    <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+                                                                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -598,7 +632,7 @@
                                     <Border Width="1"
                                         Height="10"
                                         Margin="9,0"
-                                        Background="{StaticResource Brush.Border}" />
+                                        Background="{DynamicResource Brush.Border}" />
                                     <TextBlock Text="{Binding TodayDateDisplay}"
                                            Style="{StaticResource Text.CardMeta}"
                                            VerticalAlignment="Center" />
@@ -629,7 +663,10 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
-                                    <Border Grid.Column="0" Style="{StaticResource StatTile}">
+                                    <Border Grid.Column="0" Style="{StaticResource StatTile}" Cursor="Hand" ToolTip="Open Tasks">
+                                        <Border.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="Tasks" />
+                                        </Border.InputBindings>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding TodayTasksCount}" Style="{StaticResource Text.StatValue}" />
                                             <TextBlock Text="DUE TODAY"
@@ -638,7 +675,10 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <Border Grid.Column="2" Style="{StaticResource StatTile}">
+                                    <Border Grid.Column="2" Style="{StaticResource StatTile}" Cursor="Hand" ToolTip="Open Tasks">
+                                        <Border.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="Tasks" />
+                                        </Border.InputBindings>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding OverdueTasksCount}" Style="{StaticResource Text.StatValueUrgent}" />
                                             <TextBlock Text="OVERDUE"
@@ -647,7 +687,10 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <Border Grid.Column="4" Style="{StaticResource StatTile}">
+                                    <Border Grid.Column="4" Style="{StaticResource StatTile}" Cursor="Hand" ToolTip="Open Tasks">
+                                        <Border.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="Tasks" />
+                                        </Border.InputBindings>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding ThisWeekTasksCount}" Style="{StaticResource Text.StatValue}" />
                                             <TextBlock Text="THIS WEEK"
@@ -688,13 +731,13 @@
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <StackPanel Width="24" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                                                <StackPanel Width="24" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="Transparent" ToolTip="{Binding TooltipText}">
                                                     <Border Height="{Binding Score}" HorizontalAlignment="Center">
                                                         <Border.Style>
                                                             <Style BasedOn="{StaticResource WeekBar}" TargetType="Border">
                                                                 <Style.Triggers>
                                                                     <DataTrigger Binding="{Binding IsToday}" Value="True">
-                                                                        <Setter Property="Background" Value="{StaticResource Brush.Orange}" />
+                                                                        <Setter Property="Background" Value="{DynamicResource Brush.Orange}" />
                                                                     </DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
@@ -706,7 +749,7 @@
                                                                 <Style.Triggers>
                                                                     <DataTrigger Binding="{Binding IsToday}" Value="True">
                                                                         <Setter Property="FontWeight" Value="SemiBold" />
-                                                                        <Setter Property="Foreground" Value="{StaticResource Brush.Orange}" />
+                                                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Orange}" />
                                                                     </DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
@@ -776,10 +819,10 @@
                                                             <Thumb>
                                                                 <Thumb.Template>
                                                                     <ControlTemplate TargetType="Thumb">
-                                                                        <Border Background="#555555" CornerRadius="3" />
+                                                                        <Border Background="{DynamicResource Brush.ScrollThumb}" CornerRadius="3" />
                                                                         <ControlTemplate.Triggers>
                                                                             <Trigger Property="IsMouseOver" Value="True">
-                                                                                <Setter Property="Background" Value="#666666" />
+                                                                                <Setter Property="Background" Value="{DynamicResource Brush.TextSecondary}" />
                                                                             </Trigger>
                                                                         </ControlTemplate.Triggers>
                                                                     </ControlTemplate>
@@ -816,7 +859,12 @@
                                     <ItemsControl Grid.Row="1" Margin="0,4,0,0" ItemsSource="{Binding PinnedNotes}" VerticalAlignment="Top">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Grid Margin="0,2,0,5" VerticalAlignment="Center">
+                                                <Grid Margin="0,2,0,5" VerticalAlignment="Center" Background="Transparent" Cursor="Hand" ToolTip="Open note">
+                                                    <Grid.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick"
+                                                                      Command="{Binding DataContext.OpenNoteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                      CommandParameter="{Binding}" />
+                                                    </Grid.InputBindings>
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition Height="Auto" />
                                                         <RowDefinition Height="Auto" />
@@ -850,7 +898,12 @@
                                     <ItemsControl Grid.Row="4" Margin="0,4,0,0" ItemsSource="{Binding RecentNotes}" VerticalAlignment="Top">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Grid Margin="0,2,0,5" VerticalAlignment="Center">
+                                                <Grid Margin="0,2,0,5" VerticalAlignment="Center" Background="Transparent" Cursor="Hand" ToolTip="Open note">
+                                                    <Grid.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick"
+                                                                      Command="{Binding DataContext.OpenNoteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                      CommandParameter="{Binding}" />
+                                                    </Grid.InputBindings>
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition Height="Auto" />
                                                         <RowDefinition Height="Auto" />
@@ -960,7 +1013,7 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <Ellipse Width="4" Height="4" Fill="{StaticResource Brush.Red}" VerticalAlignment="Center" />
+                                        <Ellipse Width="4" Height="4" Fill="{DynamicResource Brush.Red}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="1" Text="OVERDUE" Style="{StaticResource Text.GroupLabelUrgent}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="2" Text="{Binding OverdueTasksCount}" Style="{StaticResource Text.Count}" VerticalAlignment="Center" />
                                     </Grid>
@@ -1000,7 +1053,7 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <Ellipse Width="4" Height="4" Fill="{StaticResource Brush.Slate}" VerticalAlignment="Center" />
+                                        <Ellipse Width="4" Height="4" Fill="{DynamicResource Brush.Slate}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="1" Text="TODAY" Style="{StaticResource Text.GroupLabel}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="2" Text="{Binding TodayTasksCount}" Style="{StaticResource Text.Count}" VerticalAlignment="Center" />
                                     </Grid>
@@ -1122,7 +1175,7 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <Ellipse Width="3" Height="3" Fill="{StaticResource Brush.TextMuted}" VerticalAlignment="Center" />
+                                        <Ellipse Width="3" Height="3" Fill="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="1" Text="THIS WEEK" Style="{StaticResource Text.GroupLabel}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="2" Text="{Binding ThisWeekTasksCount}" Style="{StaticResource Text.Count}" VerticalAlignment="Center" />
                                     </Grid>
@@ -1244,7 +1297,7 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <Ellipse Width="3" Height="3" Fill="{StaticResource Brush.TextMuted}" VerticalAlignment="Center" />
+                                        <Ellipse Width="3" Height="3" Fill="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="1" Text="LATER" Style="{StaticResource Text.GroupLabel}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="2" Text="{Binding LaterTasksCount}" Style="{StaticResource Text.Count}" VerticalAlignment="Center" />
                                     </Grid>
@@ -1416,10 +1469,10 @@
                                                                 <Thumb>
                                                                     <Thumb.Template>
                                                                         <ControlTemplate TargetType="Thumb">
-                                                                            <Border Background="#555555" CornerRadius="3" />
+                                                                            <Border Background="{DynamicResource Brush.ScrollThumb}" CornerRadius="3" />
                                                                             <ControlTemplate.Triggers>
                                                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                                                    <Setter Property="Background" Value="#666666" />
+                                                                                    <Setter Property="Background" Value="{DynamicResource Brush.TextSecondary}" />
                                                                                 </Trigger>
                                                                             </ControlTemplate.Triggers>
                                                                         </ControlTemplate>
@@ -1438,7 +1491,12 @@
                                     <ItemsControl ItemsSource="{Binding Goals}" Margin="0,0,5,0">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Grid Margin="0,0,0,4">
+                                            <Grid Margin="0,0,0,4" Background="Transparent" Cursor="Hand" ToolTip="Open goal">
+                                                <Grid.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick"
+                                                                  Command="{Binding DataContext.OpenGoalCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                  CommandParameter="{Binding}" />
+                                                </Grid.InputBindings>
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="Auto" />
                                                     <RowDefinition Height="Auto" />
@@ -1586,6 +1644,14 @@
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch">
                 <views:HabitsView />
+            </Grid>
+
+            <Grid Grid.Row="0"
+                  Visibility="{Binding CurrentView, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=Settings}"
+                  Margin="32,20,32,22"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+                <views:SettingsView />
             </Grid>
         </Grid>
     </Grid>

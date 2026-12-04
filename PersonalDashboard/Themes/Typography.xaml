@@ -7,7 +7,7 @@
     <Style x:Key="Text.Base" TargetType="{x:Type TextBlock}">
         <Setter Property="FontFamily" Value="{StaticResource Font.UI}" />
         <Setter Property="FontSize" Value="12.5" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
         <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
         <Setter Property="TextOptions.TextRenderingMode" Value="ClearType" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -16,29 +16,29 @@
     <Style x:Key="Text.Brand" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="10.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
     </Style>
 
     <Style x:Key="Text.NavItem" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.NavItemActive" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.NavItem}">
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.Orange}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Orange}" />
     </Style>
 
     <Style x:Key="Text.NavMeta" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
     </Style>
 
     <Style x:Key="Text.RailLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
     </Style>
 
     <Style x:Key="Text.Clock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
@@ -46,14 +46,14 @@
         <Setter Property="FontSize" Value="46" />
         <Setter Property="FontWeight" Value="Light" />
         <Setter Property="LineHeight" Value="48" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
     </Style>
 
     <Style x:Key="Text.ClockSeconds" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.SlateText}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.SlateText}" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
     </Style>
 
@@ -61,30 +61,30 @@
         <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
         <Setter Property="FontSize" Value="22" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
     </Style>
 
     <Style x:Key="Text.Date" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="12.5" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.SectionLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="10.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.Count" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="10" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
     </Style>
 
     <Style x:Key="Text.CardMeta" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
     </Style>
 
     <Style x:Key="Text.StatValue" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
@@ -95,24 +95,24 @@
     </Style>
 
     <Style x:Key="Text.StatValueUrgent" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.StatValue}">
-        <Setter Property="Foreground" Value="{StaticResource Brush.RedText}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.RedText}" />
     </Style>
 
     <Style x:Key="Text.StatLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.WeekDay" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
     <Style x:Key="Text.WeekDayToday" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.WeekDay}">
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.Orange}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Orange}" />
     </Style>
 
     <Style x:Key="Text.RowTitle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
@@ -121,45 +121,45 @@
     </Style>
 
     <Style x:Key="Text.RowTitleDone" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.RowTitle}">
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
         <Setter Property="TextDecorations" Value="Strikethrough" />
     </Style>
 
     <Style x:Key="Text.RowMeta" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="10.5" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.GroupLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.GroupLabelUrgent" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.GroupLabel}">
-        <Setter Property="Foreground" Value="{StaticResource Brush.RedText}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.RedText}" />
     </Style>
 
     <Style x:Key="Text.Due" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="10.5" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
     </Style>
 
     <Style x:Key="Text.DueToday" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Due}">
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.SlateText}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.SlateText}" />
     </Style>
 
     <Style x:Key="Text.DueUrgent" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Due}">
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.RedText}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.RedText}" />
     </Style>
 
     <Style x:Key="Text.Now" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.Orange}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Orange}" />
     </Style>
 
     <Style x:Key="Text.NoteTitle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
@@ -169,19 +169,19 @@
 
     <Style x:Key="Text.NoteSnippet" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="11" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
 
     <Style x:Key="Text.NoteDate" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="10" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
     </Style>
 
     <Style x:Key="Text.SubHeader" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.GoalTitle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
@@ -192,13 +192,13 @@
     <Style x:Key="Text.Percent" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="11" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
     </Style>
 
     <Style x:Key="Text.GoalMeta" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
     </Style>
 
     <Style x:Key="Text.HabitTitle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
@@ -208,7 +208,7 @@
 
     <Style x:Key="Text.HabitMeta" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Base}">
         <Setter Property="FontSize" Value="9.5" />
-        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
     </Style>
 
 </ResourceDictionary>

@@ -24,6 +24,8 @@ namespace PersonalDashboard
                 try { dbContext.Database.ExecuteSqlRaw("ALTER TABLE Tasks ADD COLUMN Description TEXT;"); } catch { }
                 try { dbContext.Database.ExecuteSqlRaw("ALTER TABLE Tasks ADD COLUMN Priority INTEGER NOT NULL DEFAULT 1;"); } catch { }
                 try { dbContext.Database.ExecuteSqlRaw("ALTER TABLE Tasks ADD COLUMN GoalId INTEGER;"); } catch { }
+                try { dbContext.Database.ExecuteSqlRaw("ALTER TABLE Tasks ADD COLUMN CompletedAt TEXT;"); } catch { }
+                try { dbContext.Database.ExecuteSqlRaw("ALTER TABLE Notes ADD COLUMN UpdatedAt TEXT;"); } catch { }
                 try { dbContext.Database.ExecuteSqlRaw("ALTER TABLE Goals ADD COLUMN Description TEXT;"); } catch { }
                 try { dbContext.Database.ExecuteSqlRaw("ALTER TABLE Goals ADD COLUMN ProgressMode INTEGER NOT NULL DEFAULT 0;"); } catch { }
                 try

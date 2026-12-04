@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?><UserControl x:Class="PersonalDashboard.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="SettingsTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource Brush.InputBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource Brush.TextPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Hidden" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Brush.TextSecondary}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ThemeCardRadio" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card" Background="{DynamicResource Brush.SurfaceInset}" BorderBrush="{DynamicResource Brush.BorderSubtle}" BorderThickness="1.5" CornerRadius="8" Padding="12">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource Brush.Border}" />
+                                <Setter TargetName="Card" Property="Background" Value="{DynamicResource Brush.HoverSurface}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+                                <Setter TargetName="Card" Property="Background" Value="{DynamicResource Brush.AccentSoftBg}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{DynamicResource Brush.Window}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,16">
+            <Path Data="{StaticResource Icon.Settings}" Style="{StaticResource Icon.Section}" Margin="0,0,10,0" VerticalAlignment="Center" />
+            <TextBlock Text="SETTINGS" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="740" HorizontalAlignment="Left">
+                <Border Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="APPEARANCE" Style="{StaticResource Text.SectionLabel}" Margin="0,0,0,4" />
+                        <TextBlock Text="Choose a visual theme for the entire workspace." Foreground="{DynamicResource Brush.TextSecondary}" FontSize="12" Margin="0,0,0,12" />
+                        <UniformGrid Columns="3">
+                            <RadioButton x:Name="ThemeRoseDarkRadio" GroupName="AppThemeGroup" Tag="RoseDark" Style="{StaticResource ThemeCardRadio}" Checked="ThemeRadio_Checked" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <Border Background="#202020" BorderBrush="#454040" BorderThickness="1" CornerRadius="5" Height="56" Padding="6" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="26" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Background="#1B1A1A" CornerRadius="3" Margin="0,0,5,0" />
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <Border Background="#292727" Height="16" CornerRadius="3" Margin="0,0,0,4" />
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Background="#A34A60" Width="28" Height="10" CornerRadius="2" />
+                                                    <Border Background="#7F9E8A" Width="18" Height="10" CornerRadius="2" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Rose Dark" Foreground="{DynamicResource Brush.TextPrimary}" FontSize="12.5" FontWeight="SemiBold" />
+                                    <TextBlock Text="Default · Warm charcoal &amp; rose" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </RadioButton>
+
+                            <RadioButton x:Name="ThemeDarkRadio" GroupName="AppThemeGroup" Tag="Dark" Style="{StaticResource ThemeCardRadio}" Checked="ThemeRadio_Checked" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <Border Background="#0B0B0B" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="5" Height="56" Padding="6" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="26" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Background="#070707" CornerRadius="3" Margin="0,0,5,0" />
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <Border Background="#121212" BorderBrush="#272727" BorderThickness="1" Height="16" CornerRadius="3" Margin="0,0,0,4" />
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Background="#F5F5F5" Width="28" Height="10" CornerRadius="2" />
+                                                    <Border Background="#8A8A8A" Width="18" Height="10" CornerRadius="2" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Dark" Foreground="{DynamicResource Brush.TextPrimary}" FontSize="12.5" FontWeight="SemiBold" />
+                                    <TextBlock Text="Pure black &amp; monochrome" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </RadioButton>
+
+                            <RadioButton x:Name="ThemeLightRadio" GroupName="AppThemeGroup" Tag="Light" Style="{StaticResource ThemeCardRadio}" Checked="ThemeRadio_Checked">
+                                <StackPanel>
+                                    <Border Background="#F4F4F4" BorderBrush="#C8C8C8" BorderThickness="1" CornerRadius="5" Height="56" Padding="6" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="26" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Background="#EEEEEE" BorderBrush="#DCDCDC" BorderThickness="1" CornerRadius="3" Margin="0,0,5,0" />
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <Border Background="#FFFFFF" BorderBrush="#DCDCDC" BorderThickness="1" Height="16" CornerRadius="3" Margin="0,0,0,4" />
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Background="#141414" Width="28" Height="10" CornerRadius="2" />
+                                                    <Border Background="#555555" Width="18" Height="10" CornerRadius="2" Margin="4,0,0,0" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Light" Foreground="{DynamicResource Brush.TextPrimary}" FontSize="12.5" FontWeight="SemiBold" />
+                                    <TextBlock Text="Crisp white &amp; clean contrast" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </RadioButton>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="PERSONALIZATION" Style="{StaticResource Text.SectionLabel}" Margin="0,0,0,10" />
+                        <TextBlock Text="Custom Overview Greeting (leave empty for automatic time-based greeting)" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="12" Margin="0,0,0,6" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="CustomGreetingBox" Grid.Column="0" Style="{StaticResource SettingsTextBox}" />
+                            <Button Grid.Column="1" Content="Apply" Click="ApplyGreetingButton_Click" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" />
+                            <Button Grid.Column="2" Content="Reset" Click="ResetGreetingButton_Click" Style="{StaticResource SecondaryButton}" Margin="6,0,0,0" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="DATA &amp; BACKUP" Style="{StaticResource Text.SectionLabel}" Margin="0,0,0,10" />
+                        <TextBlock Text="SQLite Database Location" Foreground="{DynamicResource Brush.TextSecondary}" FontSize="11.5" Margin="0,0,0,4" />
+                        <Border Background="{DynamicResource Brush.InputBg}" BorderBrush="{DynamicResource Brush.BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,12">
+                            <TextBlock x:Name="DbPathText" Foreground="{DynamicResource Brush.TextPrimary}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                        </Border>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Backup Database" Click="BackupDatabaseButton_Click" Style="{StaticResource PrimaryButton}" />
+                            <Button Content="Export Notes (.md)" Click="ExportNotesButton_Click" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" />
+                            <Button Content="Open Data Folder" Click="OpenDataFolderButton_Click" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <TextBlock x:Name="SettingsStatusText" Foreground="{DynamicResource Brush.Slate}" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="ABOUT" Style="{StaticResource Text.SectionLabel}" Margin="0,0,0,8" />
+                        <TextBlock Text="PersonalDashboard V1" Foreground="{DynamicResource Brush.TextPrimary}" FontSize="14" FontWeight="SemiBold" />
+                        <TextBlock Text="Offline-first personal productivity workspace for Tasks, Notes, Daily Habits, and Goals." Foreground="{DynamicResource Brush.TextSecondary}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
